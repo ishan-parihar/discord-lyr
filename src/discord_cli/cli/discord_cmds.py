@@ -215,7 +215,9 @@ def dc_guilds(as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, f
 @structured_output_options
 @fields_option
 @full_option
-def dc_channels(guild: str, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool):
+def dc_channels(
+    guild: str, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool
+):
     """List text channels in a GUILD (server ID or name)."""
     field_list = fields.split(",") if fields else None
 
@@ -388,7 +390,15 @@ def dc_history(
 @structured_output_options
 @fields_option
 @full_option
-def dc_sync(channel: str, limit: int, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool):
+def dc_sync(
+    channel: str,
+    limit: int,
+    as_json: bool,
+    as_yaml: bool,
+    as_toon: bool,
+    fields: str | None,
+    full: bool,
+):
     """Incremental sync — fetch only new messages from CHANNEL."""
     field_list = fields.split(",") if fields else None
 
@@ -443,8 +453,15 @@ def dc_sync(channel: str, limit: int, as_json: bool, as_yaml: bool, as_toon: boo
 @discord_group.command("tail")
 @click.argument("channel")
 @click.option("-n", "--limit", default=20, help="Show last N messages before following")
-@click.option("--interval", default=5.0, type=click.FloatRange(min=0.5), help="Polling interval in seconds")
-@click.option("--poll-limit", default=100, type=click.IntRange(1, 100), help="Max new messages fetched per poll")
+@click.option(
+    "--interval", default=5.0, type=click.FloatRange(min=0.5), help="Polling interval in seconds"
+)
+@click.option(
+    "--poll-limit",
+    default=100,
+    type=click.IntRange(1, 100),
+    help="Max new messages fetched per poll",
+)
 @click.option("--store/--no-store", default=True, help="Store tailed messages in local SQLite")
 @click.option("--once", is_flag=True, help="Show initial snapshot and exit")
 def dc_tail(channel: str, limit: int, interval: float, poll_limit: int, store: bool, once: bool):
@@ -565,7 +582,9 @@ def dc_sync_all(limit: int):
         raise
 
     total_new = sum(results.values())
-    console.print(f"\n[green]✓[/green] Synced {total_new} new messages across {len(results)} channels")
+    console.print(
+        f"\n[green]✓[/green] Synced {total_new} new messages across {len(results)} channels"
+    )
 
 
 @discord_group.command("search")
@@ -595,7 +614,9 @@ def dc_search(
             guild_id = await resolve_guild_id(client, guild)
             if not guild_id:
                 return None, f"Guild '{guild}' not found."
-            return await search_guild_messages(client, guild_id, keyword, channel_id=channel, limit=limit), None
+            return await search_guild_messages(
+                client, guild_id, keyword, channel_id=channel, limit=limit
+            ), None
 
     try:
         results, error = asyncio.run(_run())
@@ -681,7 +702,15 @@ def dc_search(
 @structured_output_options
 @fields_option
 @full_option
-def dc_members(guild: str, limit: int, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool):
+def dc_members(
+    guild: str,
+    limit: int,
+    as_json: bool,
+    as_yaml: bool,
+    as_toon: bool,
+    fields: str | None,
+    full: bool,
+):
     """List members of a GUILD (server)."""
     field_list = fields.split(",") if fields else None
 
@@ -786,7 +815,9 @@ def dc_members(guild: str, limit: int, as_json: bool, as_yaml: bool, as_toon: bo
 @structured_output_options
 @fields_option
 @full_option
-def dc_info(guild: str, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool):
+def dc_info(
+    guild: str, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool
+):
     """Show detailed info about a GUILD (server)."""
     field_list = fields.split(",") if fields else None
 

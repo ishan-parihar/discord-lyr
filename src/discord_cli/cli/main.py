@@ -152,9 +152,7 @@ def auth(save: bool):
 
     if not results:
         console.print("[red]No tokens found.[/red]")
-        console.print(
-            "[dim]Make sure Discord desktop app or browser is logged in.[/dim]"
-        )
+        console.print("[dim]Make sure Discord desktop app or browser is logged in.[/dim]")
         return
 
     console.print(f"[dim]Found {len(results)} candidate token(s), validating...[/dim]")
@@ -188,20 +186,14 @@ def auth(save: bool):
     masked = f"{valid_token[:8]}...{valid_token[-8:]}"
     username = user_info.get("username", "?")
     global_name = user_info.get("global_name") or username
-    console.print(
-        f"[green]✓[/green] Valid token from [cyan]{valid_source}[/cyan]: {masked}"
-    )
-    console.print(
-        f"  Logged in as: [bold]{global_name}[/bold] (@{username})"
-    )
+    console.print(f"[green]✓[/green] Valid token from [cyan]{valid_source}[/cyan]: {masked}")
+    console.print(f"  Logged in as: [bold]{global_name}[/bold] (@{username})")
 
     if save:
         env_path = save_token_to_env(valid_token)
         console.print(f"[green]✓[/green] Saved to {env_path}")
     else:
-        console.print(
-            "\n[dim]Run with --save to auto-save to .env[/dim]"
-        )
+        console.print("\n[dim]Run with --save to auto-save to .env[/dim]")
 
 
 @cli.command("status")
@@ -254,7 +246,9 @@ def status(as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None):
             ):
                 sys.exit(0)
             name = user.get("global_name") or user.get("username", "?")
-            console.print(f"[green]✓[/green] Authenticated as [bold]{name}[/bold] (@{user.get('username')})")
+            console.print(
+                f"[green]✓[/green] Authenticated as [bold]{name}[/bold] (@{user.get('username')})"
+            )
             sys.exit(0)
         else:
             if emit_structured(
@@ -343,6 +337,7 @@ def whoami(as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full
 
     console.print(table)
 
+
 @cli.command("hook")
 @click.option(
     "--shell",
@@ -405,11 +400,13 @@ def hook(shell: str, force: bool):
         session_start = hooks.setdefault("SessionStart", [])
         # Remove existing discord hooks
         session_start[:] = [h for h in session_start if "discord" not in str(h)]
-        session_start.append({
-            "type": "command",
-            "command": f"{discord_bin} 2>/dev/null || true",
-            "description": "Discord CLI ambient context",
-        })
+        session_start.append(
+            {
+                "type": "command",
+                "command": f"{discord_bin} 2>/dev/null || true",
+                "description": "Discord CLI ambient context",
+            }
+        )
         with open(settings, "w") as f:
             json.dump(data, f, indent=2)
         installed.append(f"Claude Code: {settings}")
@@ -425,11 +422,13 @@ def hook(shell: str, force: bool):
             data = {"hooks": {}}
         session_start = data["hooks"].setdefault("sessionStart", [])
         session_start[:] = [h for h in session_start if "discord" not in str(h)]
-        session_start.append({
-            "command": discord_bin,
-            "args": [],
-            "description": "Discord CLI ambient context",
-        })
+        session_start.append(
+            {
+                "command": discord_bin,
+                "args": [],
+                "description": "Discord CLI ambient context",
+            }
+        )
         with open(hooks_file, "w") as f:
             json.dump(data, f, indent=2)
         installed.append(f"Codex: {hooks_file}")
@@ -445,11 +444,7 @@ def hook(shell: str, force: bool):
             "name": "discord-cli",
             "version": "0.1.0",
             "description": "Discord CLI ambient context",
-            "hooks": {
-                "sessionStart": [
-                    {"command": discord_bin, "args": []}
-                ]
-            },
+            "hooks": {"sessionStart": [{"command": discord_bin, "args": []}]},
         }
         with open(plugin_dir / "manifest.json", "w") as f:
             json.dump(manifest, f, indent=2)
@@ -479,9 +474,7 @@ def update_command(check: bool, json_output: bool) -> None:
     from ..updater import run_update
 
     args = (["--check"] if check else []) + (["--json"] if json_output else [])
-    raise click.exceptions.Exit(
-        run_update(args, application="discord", package="discord-lyr")
-    )
+    raise click.exceptions.Exit(run_update(args, application="discord", package="discord-lyr"))
 
 
 cli.add_command(update_command, "upgrade")

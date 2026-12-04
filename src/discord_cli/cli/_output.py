@@ -29,7 +29,7 @@ _TOON_FIELD_SEP = ","
 
 def default_structured_format(*, as_json: bool, as_yaml: bool, as_toon: bool) -> str | None:
     """Resolve explicit flags first, then env override, then TTY default.
-    
+
     Non-TTY (agent) environments default to TOON per AXI.
     """
     if sum([as_json, as_yaml, as_toon]) > 1:
@@ -59,7 +59,9 @@ def default_structured_format(*, as_json: bool, as_yaml: bool, as_toon: bool) ->
 
 def structured_output_options(command: Callable) -> Callable:
     """Add --json/--yaml/--toon options to a Click command."""
-    command = click.option("--toon", "as_toon", is_flag=True, help="Output as TOON (Token-Oriented Object Notation)")(command)
+    command = click.option(
+        "--toon", "as_toon", is_flag=True, help="Output as TOON (Token-Oriented Object Notation)"
+    )(command)
     command = click.option("--yaml", "as_yaml", is_flag=True, help="Output as YAML")(command)
     command = click.option("--json", "as_json", is_flag=True, help="Output as JSON")(command)
     return command
@@ -77,7 +79,9 @@ def fields_option(command: Callable) -> Callable:
 
 def full_option(command: Callable) -> Callable:
     """Add --full option to show complete content without truncation."""
-    return click.option("--full", "full", is_flag=True, help="Show full content without truncation")(command)
+    return click.option(
+        "--full", "full", is_flag=True, help="Show full content without truncation"
+    )(command)
 
 
 def dump_structured(data: Any, *, fmt: str) -> str:
@@ -271,7 +275,9 @@ def emit_error(
         as_yaml = bool(params.get("as_yaml", False)) if as_yaml is None else as_yaml
         as_toon = bool(params.get("as_toon", False)) if as_toon is None else as_toon
 
-    fmt = default_structured_format(as_json=bool(as_json), as_yaml=bool(as_yaml), as_toon=bool(as_toon))
+    fmt = default_structured_format(
+        as_json=bool(as_json), as_yaml=bool(as_yaml), as_toon=bool(as_toon)
+    )
     if fmt is None:
         return False
 
@@ -354,7 +360,9 @@ def emit_ambient_context(
         "description": "Discord CLI for local-first sync, search, export, and agent-friendly retrieval",
         "status": {
             "authenticated": authenticated,
-            "user": f"{user.get('global_name') or user.get('username', '?')}@{user.get('username', '?')}" if user else "unknown",
+            "user": f"{user.get('global_name') or user.get('username', '?')}@{user.get('username', '?')}"
+            if user
+            else "unknown",
             "guilds": guilds_count,
             "channels_tracked": channels_tracked,
             "messages_stored": messages_stored,

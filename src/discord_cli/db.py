@@ -109,7 +109,9 @@ class MessageDB:
                 m.get("sender_id"),
                 m.get("sender_name"),
                 m.get("content"),
-                m["timestamp"].isoformat() if isinstance(m["timestamp"], datetime) else m["timestamp"],
+                m["timestamp"].isoformat()
+                if isinstance(m["timestamp"], datetime)
+                else m["timestamp"],
                 json.dumps(m["raw_json"], ensure_ascii=False) if m.get("raw_json") else None,
             )
             for m in messages
@@ -149,18 +151,12 @@ class MessageDB:
             return exact_id_matches
 
         exact_name_matches = [
-            c
-            for c in channels
-            if c.get("channel_name") and c["channel_name"].lower() == query
+            c for c in channels if c.get("channel_name") and c["channel_name"].lower() == query
         ]
         if exact_name_matches:
             return exact_name_matches
 
-        return [
-            c
-            for c in channels
-            if c.get("channel_name") and query in c["channel_name"].lower()
-        ]
+        return [c for c in channels if c.get("channel_name") and query in c["channel_name"].lower()]
 
     def resolve_channel(self, channel_str: str) -> dict:
         """Resolve a stored channel, rejecting missing or ambiguous matches."""
@@ -241,7 +237,9 @@ class MessageDB:
         """Get today's messages (in local timezone)."""
         now_utc = now.astimezone(timezone.utc) if now else datetime.now(timezone.utc)
         local_tz = tz or datetime.now().astimezone().tzinfo or timezone.utc
-        today_local = now_utc.astimezone(local_tz).replace(hour=0, minute=0, second=0, microsecond=0)
+        today_local = now_utc.astimezone(local_tz).replace(
+            hour=0, minute=0, second=0, microsecond=0
+        )
         cutoff_utc = today_local.astimezone(timezone.utc).isoformat()
 
         query = "SELECT * FROM messages WHERE timestamp >= ?"
@@ -284,9 +282,7 @@ class MessageDB:
 
     def delete_channel(self, channel_id: str) -> int:
         """Delete all messages for a channel. Returns number of deleted rows."""
-        cursor = self.conn.execute(
-            "DELETE FROM messages WHERE channel_id = ?", (channel_id,)
-        )
+        cursor = self.conn.execute("DELETE FROM messages WHERE channel_id = ?", (channel_id,))
         self.conn.commit()
         return cursor.rowcount
 

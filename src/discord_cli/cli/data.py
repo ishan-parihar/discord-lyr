@@ -29,7 +29,9 @@ def data_group():
 
 @data_group.command("export")
 @click.argument("channel")
-@click.option("-f", "--format", "fmt", type=click.Choice(["text", "json", "yaml", "toon"]), default="text")
+@click.option(
+    "-f", "--format", "fmt", type=click.Choice(["text", "json", "yaml", "toon"]), default="text"
+)
 @click.option("-o", "--output", "output_file", help="Output file path")
 @click.option("--hours", type=int, help="Only export last N hours")
 @structured_output_options
@@ -73,7 +75,11 @@ def export(
     # Apply truncation for non-full output
     if not full:
         msgs = [
-            {**msg, "content": msg.get("content", "")[:300] + ("..." if len(msg.get("content", "")) > 300 else "")}
+            {
+                **msg,
+                "content": msg.get("content", "")[:300]
+                + ("..." if len(msg.get("content", "")) > 300 else ""),
+            }
             for msg in msgs
         ]
 
@@ -113,7 +119,9 @@ def export(
     if fmt == "json":
         content = json.dumps(msgs, ensure_ascii=False, indent=2, default=str)
     elif fmt == "yaml":
-        content = yaml.safe_dump(msgs, allow_unicode=True, sort_keys=False, default_flow_style=False)
+        content = yaml.safe_dump(
+            msgs, allow_unicode=True, sort_keys=False, default_flow_style=False
+        )
     elif fmt == "toon":
         content = dump_structured(msgs, fmt="toon")
     else:

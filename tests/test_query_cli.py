@@ -41,8 +41,8 @@ def test_recent_command_auto_toon_when_stdout_is_not_tty(seeded_db: MessageDB, m
 
     assert result.exit_code == 0
     # Default for non-TTY (agent) is now TOON per AXI
-    assert "ok: \"True\"" in result.output
-    assert "schema_version: \"1\"" in result.output
+    assert 'ok: "True"' in result.output
+    assert 'schema_version: "1"' in result.output
     assert "data{" in result.output
     assert "[0]" in result.output or "[]" in result.output
     assert "msg_id" in result.output or "count" in result.output
@@ -158,8 +158,8 @@ def test_status_auto_toon_when_stdout_is_not_tty(monkeypatch):
 
     assert result.exit_code == 0
     # Default for non-TTY (agent) is now TOON per AXI
-    assert "ok: \"True\"" in result.output
-    assert "schema_version: \"1\"" in result.output
+    assert 'ok: "True"' in result.output
+    assert 'schema_version: "1"' in result.output
     assert "data{" in result.output
     assert "authenticated" in result.output
 
@@ -190,7 +190,7 @@ def test_whoami_auto_toon_when_stdout_is_not_tty(monkeypatch):
 
     assert result.exit_code == 0
     # Default for non-TTY (agent) is now TOON per AXI
-    assert "ok: \"True\"" in result.output
-    assert "schema_version: \"1\"" in result.output
+    assert 'ok: "True"' in result.output
+    assert 'schema_version: "1"' in result.output
     assert "data{" in result.output
     assert "username" in result.output

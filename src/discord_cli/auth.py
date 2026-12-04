@@ -13,8 +13,8 @@ from pathlib import Path
 #   - Regular user token: base64(user_id).timestamp.hmac
 #   - MFA token: mfa.base64_encoded_string
 _TOKEN_PATTERNS = [
-    re.compile(r'[\w-]{24,}\.[\w-]{6}\.[\w-]{27,}'),
-    re.compile(r'mfa\.[\w-]{84}'),
+    re.compile(r"[\w-]{24,}\.[\w-]{6}\.[\w-]{27,}"),
+    re.compile(r"mfa\.[\w-]{84}"),
 ]
 
 
@@ -26,10 +26,23 @@ def _get_search_paths() -> list[tuple[str, Path]]:
         paths = [
             ("Discord App", home / "Library/Application Support/discord/Local Storage/leveldb"),
             ("Discord PTB", home / "Library/Application Support/discordptb/Local Storage/leveldb"),
-            ("Discord Canary", home / "Library/Application Support/discordcanary/Local Storage/leveldb"),
-            ("Chrome", home / "Library/Application Support/Google/Chrome/Default/Local Storage/leveldb"),
-            ("Brave", home / "Library/Application Support/BraveSoftware/Brave-Browser/Default/Local Storage/leveldb"),
-            ("Edge", home / "Library/Application Support/Microsoft Edge/Default/Local Storage/leveldb"),
+            (
+                "Discord Canary",
+                home / "Library/Application Support/discordcanary/Local Storage/leveldb",
+            ),
+            (
+                "Chrome",
+                home / "Library/Application Support/Google/Chrome/Default/Local Storage/leveldb",
+            ),
+            (
+                "Brave",
+                home
+                / "Library/Application Support/BraveSoftware/Brave-Browser/Default/Local Storage/leveldb",
+            ),
+            (
+                "Edge",
+                home / "Library/Application Support/Microsoft Edge/Default/Local Storage/leveldb",
+            ),
             ("Firefox", home / "Library/Application Support/Firefox/Profiles"),
         ]
     elif os.name == "nt":
@@ -40,7 +53,11 @@ def _get_search_paths() -> list[tuple[str, Path]]:
             ("Discord PTB", appdata / "discordptb/Local Storage/leveldb"),
             ("Discord Canary", appdata / "discordcanary/Local Storage/leveldb"),
             ("Chrome", local_appdata / "Google/Chrome/User Data/Default/Local Storage/leveldb"),
-            ("Brave", local_appdata / "BraveSoftware/Brave-Browser/User Data/Default/Local Storage/leveldb"),
+            (
+                "Brave",
+                local_appdata
+                / "BraveSoftware/Brave-Browser/User Data/Default/Local Storage/leveldb",
+            ),
             ("Edge", local_appdata / "Microsoft/Edge/User Data/Default/Local Storage/leveldb"),
         ]
     else:  # Linux

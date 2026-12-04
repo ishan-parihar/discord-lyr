@@ -33,7 +33,16 @@ def query_group():
 @structured_output_options
 @fields_option
 @full_option
-def search(keyword: str, channel: str | None, limit: int, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool):
+def search(
+    keyword: str,
+    channel: str | None,
+    limit: int,
+    as_json: bool,
+    as_yaml: bool,
+    as_toon: bool,
+    fields: str | None,
+    full: bool,
+):
     """Search stored messages by KEYWORD."""
     field_list = fields.split(",") if fields else None
 
@@ -86,7 +95,16 @@ def search(keyword: str, channel: str | None, limit: int, as_json: bool, as_yaml
 @structured_output_options
 @fields_option
 @full_option
-def recent(channel: str | None, hours: int | None, limit: int, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool):
+def recent(
+    channel: str | None,
+    hours: int | None,
+    limit: int,
+    as_json: bool,
+    as_yaml: bool,
+    as_toon: bool,
+    fields: str | None,
+    full: bool,
+):
     """Show the most recent stored messages."""
     field_list = fields.split(",") if fields else None
 
@@ -160,7 +178,9 @@ def stats(as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None):
         return
 
     if not channels:
-        console.print("[yellow]No channels tracked yet. Run 'discord dc sync <channel>' to start tracking.[/yellow]")
+        console.print(
+            "[yellow]No channels tracked yet. Run 'discord dc sync <channel>' to start tracking.[/yellow]"
+        )
         return
 
     table = Table(title=f"Message Stats (Total: {total})")
@@ -190,7 +210,9 @@ def stats(as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None):
 @structured_output_options
 @fields_option
 @full_option
-def today(channel: str | None, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool):
+def today(
+    channel: str | None, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None, full: bool
+):
     """Show today's messages, grouped by channel."""
     field_list = fields.split(",") if fields else None
 
@@ -230,9 +252,9 @@ def today(channel: str | None, as_json: bool, as_yaml: bool, as_toon: bool, fiel
             {
                 "channel": k,
                 "msg_count": len(v),
-                "messages": v if field_list is None else [
-                    {k2: v2 for k2, v2 in msg.items() if k2 in field_list} for msg in v
-                ],
+                "messages": v
+                if field_list is None
+                else [{k2: v2 for k2, v2 in msg.items() if k2 in field_list} for msg in v],
             }
             for k, v in sorted(grouped.items(), key=lambda x: -len(x[1]))
         ],
@@ -269,7 +291,15 @@ def today(channel: str | None, as_json: bool, as_yaml: bool, as_toon: bool, fiel
 @click.option("-n", "--limit", default=20, help="Top N senders")
 @structured_output_options
 @fields_option
-def top(channel: str | None, hours: int | None, limit: int, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None):
+def top(
+    channel: str | None,
+    hours: int | None,
+    limit: int,
+    as_json: bool,
+    as_yaml: bool,
+    as_toon: bool,
+    fields: str | None,
+):
     """Show most active senders."""
     field_list = fields.split(",") if fields else None
 
@@ -328,7 +358,15 @@ def top(channel: str | None, hours: int | None, limit: int, as_json: bool, as_ya
 @click.option("--by", "granularity", type=click.Choice(["day", "hour"]), default="day")
 @structured_output_options
 @fields_option
-def timeline(channel: str | None, hours: int | None, granularity: str, as_json: bool, as_yaml: bool, as_toon: bool, fields: str | None):
+def timeline(
+    channel: str | None,
+    hours: int | None,
+    granularity: str,
+    as_json: bool,
+    as_yaml: bool,
+    as_toon: bool,
+    fields: str | None,
+):
     """Show message activity over time as a bar chart."""
     field_list = fields.split(",") if fields else None
 
