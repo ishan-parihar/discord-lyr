@@ -1,3 +1,8 @@
+---
+verified: "48dc9ac666d25c537b8acc8ae6507e0565921a44"
+covers: "src/**"
+---
+
 # Structured Output Schema
 
 `discord-cli` uses a shared agent-friendly envelope for machine-readable output.
